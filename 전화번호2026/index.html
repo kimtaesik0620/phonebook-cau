@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>스마트 원내 전화번호부</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3498db">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <style>
+        /* 기존 CSS 스타일 코드 그대로 유지 */
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .search-box { width: 100%; padding: 15px; font-size: 16px; border: 2px solid #3498db; border-radius: 8px; margin-bottom: 20px; box-sizing: border-box; }
+        .category-container { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; }
+        .category-btn { background-color: #ecf0f1; border: none; padding: 10px 20px; font-size: 15px; border-radius: 8px; cursor: pointer; transition: 0.3s; font-weight: bold; color: #2c3e50; }
+        .category-btn:hover, .category-btn.active { background-color: #3498db; color: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: #3498db; color: white; position: sticky; top: 0; z-index: 1; }
+        tr:hover { background-color: #f1f1f1; }
+        .no-results { text-align: center; padding: 20px; color: #7f8c8d; }
+        .table-container { max-height: 650px; overflow-y: auto; }
+        .note-text { color: #7f8c8d; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 스마트 원내 전화번호부</h1>
+        </div>
+
+    <script>
+        /* 기존 자바스크립트 코드 (rawData 파싱 및 검색 기능) 그대로 유지 */
+        // const rawData = `전화번호... (생략)`;
+        // ...
+        
+        // ==========================================
+        // PWA 서비스 워커 등록 코드 추가 (이 부분을 제일 아래에 넣습니다)
+        // ==========================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('Service Worker 등록 성공:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 등록 실패:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
